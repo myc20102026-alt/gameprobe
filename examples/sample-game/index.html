@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameProbe Demo Game</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b1020; color: #edf2ff; font-family: system-ui, sans-serif; }
+    .shell { width: min(920px, calc(100vw - 32px)); padding: 28px; border: 1px solid #29344f; border-radius: 20px; background: #121a2e; box-shadow: 0 24px 80px #0008; }
+    h1 { margin: 0 0 6px; letter-spacing: -.04em; }
+    .sub { color: #94a3b8; margin: 0 0 22px; }
+    .top { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .stats { display: flex; gap: 10px; }
+    .stat { background: #202b44; padding: 10px 14px; border-radius: 12px; min-width: 104px; }
+    .stat small { display: block; color: #94a3b8; font-size: 11px; text-transform: uppercase; }
+    .stat strong { font-size: 20px; }
+    .arena { position: relative; height: 300px; margin: 22px 0 16px; overflow: hidden; border-radius: 14px; border: 1px solid #33415f; background: linear-gradient(#1e3152 0%, #17243c 70%, #243f44 70%, #243f44 100%); }
+    .stars { position: absolute; inset: 0; opacity: .65; background-image: radial-gradient(#dbeafe 1px, transparent 1px); background-size: 44px 38px; }
+    #player { position: absolute; left: 48px; bottom: 90px; width: 34px; height: 46px; border-radius: 9px 9px 6px 6px; background: #67e8f9; box-shadow: 0 0 22px #22d3ee88; transition: left .08s linear, bottom .08s linear; }
+    #player:after { content: ""; position: absolute; width: 6px; height: 6px; right: 7px; top: 10px; border-radius: 50%; background: #0f172a; }
+    .hint { color: #aab8d0; font-size: 13px; }
+    button { border: 0; border-radius: 10px; padding: 10px 16px; color: #08111f; background: #67e8f9; font-weight: 750; cursor: pointer; }
+    button.secondary { color: #e2e8f0; background: #33415f; }
+    button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+    .actions { display: flex; gap: 10px; }
+    #status { color: #86efac; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="top">
+      <div>
+        <h1>Neon Runner</h1>
+        <p class="sub">A tiny HTML5-style demo game for testing GameProbe.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+        <div class="stat"><small>Status</small><strong id="status">Ready</strong></div>
+      </div>
+    </div>
+    <div class="arena" id="arena" aria-label="Game area">
+      <div class="stars"></div>
+      <div id="player" aria-label="Player character"></div>
+    </div>
+    <div class="top">
+      <p class="hint">Controls: ← / → to move · Space to jump</p>
+      <div class="actions">
+        <button id="start">Start game</button>
+        <button id="restart" class="secondary">Restart</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const player = document.querySelector('#player');
+      const score = document.querySelector('#score');
+      const status = document.querySelector('#status');
+      const start = document.querySelector('#start');
+      const restart = document.querySelector('#restart');
+      let x = 48;
+      let points = 0;
+      let running = false;
+
+      function render() {
+        player.style.left = `${x}px`;
+        score.textContent = String(points);
+      }
+
+      start.addEventListener('click', () => {
+        running = true;
+        status.textContent = 'Running';
+      });
+
+      restart.addEventListener('click', () => {
+        running = false;
+        x = 48;
+        points = 0;
+        player.style.bottom = '90px';
+        status.textContent = 'Ready';
+        render();
+      });
+
+      window.addEventListener('keydown', (event) => {
+        if (!running) return;
+        if (event.key === 'ArrowRight') {
+          x = Math.min(820, x + 24);
+          points += 1;
+          render();
+        }
+        if (event.key === 'ArrowLeft') {
+          x = Math.max(0, x - 24);
+          points += 1;
+          render();
+        }
+        if (event.code === 'Space') {
+          player.style.bottom = '145px';
+          points += 2;
+          render();
+          window.setTimeout(() => { player.style.bottom = '90px'; }, 120);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

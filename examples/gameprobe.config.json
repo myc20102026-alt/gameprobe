@@ -1,0 +1,59 @@
+{
+  "baseUrl": "http://127.0.0.1:4173",
+  "startPath": "/",
+  "browser": "chromium",
+  "timeoutMs": 5000,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "name": "Start the game",
+      "action": "click",
+      "selector": "#start"
+    },
+    {
+      "name": "Move right",
+      "action": "press",
+      "value": "ArrowRight"
+    },
+    {
+      "name": "Jump",
+      "action": "press",
+      "value": "Space"
+    },
+    {
+      "name": "Wait for the game loop",
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "name": "Capture gameplay screen",
+      "action": "screenshot"
+    },
+    {
+      "name": "Restart the game",
+      "action": "click",
+      "selector": "#restart"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Status is ready after restart",
+      "selector": "#status",
+      "expect": "text",
+      "value": "Ready"
+    },
+    {
+      "name": "Score display is visible",
+      "selector": "#score",
+      "expect": "visible"
+    },
+    {
+      "name": "Start button is enabled",
+      "selector": "#start",
+      "expect": "enabled"
+    }
+  ]
+}

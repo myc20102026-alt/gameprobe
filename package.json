@@ -1,0 +1,30 @@
+{
+  "name": "gameprobe",
+  "version": "0.1.0",
+  "description": "An open-source browser game testing runner for HTML5 games.",
+  "license": "MIT",
+  "private": false,
+  "type": "commonjs",
+  "bin": {
+    "gameprobe": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "gameprobe": "node dist/cli.js",
+    "demo:test": "npm run build && node scripts/demo-test.cjs"
+  },
+  "keywords": [
+    "game-testing",
+    "playwright",
+    "html5-game",
+    "browser-automation",
+    "testing"
+  ],
+  "dependencies": {
+    "playwright": "^1.57.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
