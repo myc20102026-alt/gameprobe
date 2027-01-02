@@ -8,6 +8,10 @@ GameProbe is an open-source, browser-based test runner for HTML5 games. The firs
 
 > Status: early MVP (v0.1.0). This version is a deterministic test runner, not an autonomous AI player. AI-driven exploration, visual play analysis, and automatic bug fixes are planned extensions—not implemented features.
 
+## 中文说明
+
+GameProbe 是 HTML5 游戏的自动化测试运行器（TypeScript + Playwright）。你的 AI 能几秒写出一个网页游戏，但它能证明游戏真的能玩吗？GameProbe 用脚本模拟玩家操作（点击、按键、输入、等待、截图），检查界面状态（可见/隐藏/可用/文本），捕获控制台错误和失败请求，生成 HTML + JSON 报告，并给出适合 CI 的退出码。早期 MVP，确定性执行，不是自主 AI 玩家。MIT 许可证。
+
 ## What it does today
 
 - Opens an HTTP/HTTPS game URL in Chromium, Firefox, or WebKit.
